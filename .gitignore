@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+WebShop/wwwroot/lib/
+appsettings.Development.json
+*.user
+*.suo
+*.db
+*.log
