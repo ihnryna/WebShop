@@ -31,5 +31,11 @@ namespace WebShop.Repositories
                 _context.SaveChanges();
             }
         }
+
+        public void Update(Product product)
+        {
+            _context.Products.Update(product);
+            _context.SaveChanges();
+        }
     }
 }

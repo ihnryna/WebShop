@@ -1,0 +1,31 @@
+﻿@model WebShop.Models.Product
+
+<div class="card mt-3 mb-3 p-3 shadow-sm">
+    <h5>@Model.Name</h5>
+    <p>@Model.Description</p>
+    <strong>@Model.Price грн</strong>
+</div>
+
+<h4>Дані для оформлення покупки:</h4>
+<form method="post">
+    <input type="hidden" name="productId" value="@Model.Id" />
+
+    <div class="mb-3">
+        <label class="form-label">Ваше ім'я</label>
+        <input type="text" name="name" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Адреса доставки</label>
+        <input type="text" name="address" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Номер телефону для зв'язку</label>
+        <input type="tel" name="phoneNumber" class="form-control" required />
+    </div>
+
+
+    <br />
+    <button type="submit" class="btn btn-secondary w-100">Підтвердити покупку</button>
+</form>

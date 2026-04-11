@@ -1,21 +1,24 @@
-using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using System.Diagnostics;
 using WebShop.Models;
+using WebShop.Services;
 
 namespace WebShop.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
+        private readonly IProductService _service;
 
-        public HomeController(ILogger<HomeController> logger)
+
+        public HomeController(IProductService service)
         {
-            _logger = logger;
+            _service = service;
         }
 
         public IActionResult Index()
         {
-            return View();
+            var products = _service.GetAll();
+            return View(products);
         }
 
         public IActionResult Privacy()

@@ -22,6 +22,20 @@ namespace WebShop.Controllers
             return Ok();
         }
 
+        [HttpPut("update/{id}")]
+        public IActionResult Update(int id, Product product)
+        {
+            var existing = _service.GetById(id);
+            if (existing == null) return NotFound();
+
+            existing.Name = product.Name;
+            existing.Description = product.Description;
+            existing.Price = product.Price;
+
+            _service.Update(existing);
+            return Ok();
+        }
+
         [HttpDelete("{id}")]
         public IActionResult Delete(int id)
         {

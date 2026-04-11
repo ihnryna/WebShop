@@ -8,5 +8,6 @@ namespace WebShop.Services
         Product GetById(int id);
         void Add(Product product);
         void Delete(int id);
+        void Update(Product product);
     }
 }

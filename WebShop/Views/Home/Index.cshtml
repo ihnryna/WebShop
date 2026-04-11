@@ -1,8 +1,20 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model IEnumerable<WebShop.Models.Product>
+
+@{
+    ViewData["Title"] = "Shop";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div style="display:flex; gap:20px; flex-wrap:wrap;">
+    @foreach (var product in Model)
+    {
+        <div class="card h-100 shadow-sm border-0" style="padding:15px; width:250px; border-radius: 12px;">
+            <h5>@product.Name</h5>
+            <p class="text-muted small flex-grow-1">@product.Description</p>
+            <strong>@product.Price грн</strong>
+            <br /><br />
+            <a href="/Order/Buy/@product.Id">
+                <button class="btn btn-primary">Купити</button>
+            </a>
+        </div>
+    }
 </div>

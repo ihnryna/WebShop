@@ -1,0 +1,13 @@
+﻿@model WebShop.Models.Order
+<h2>Дякуємо за покупку!</h2>
+<p class="text-success">Ваше замовлення прийнято.</p>
+
+<div class="card mt-3 p-3 shadow-sm">
+    <p><strong>Товар:</strong> @Model.ProductName</p>
+    <p><strong>Ціна:</strong> @Model.Price грн</p>
+    <p><strong>Ім'я покупця:</strong> @Model.CustomerName</p>
+    <p><strong>Адреса доставки:</strong> @Model.Address</p>
+    <p><strong>Номер телефону:</strong> @Model.PhoneNumber</p>
+</div>
+
+<a href="/" class="btn btn-info mt-3">Назад до магазину</a>

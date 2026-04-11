@@ -1,0 +1,97 @@
+﻿<h4>Додати товар</h4>
+<form id="addProductForm">
+    <input type="text" id="name" placeholder="Назва" class="form-control mb-2" required />
+    <input type="text" id="description" placeholder="Опис" class="form-control mb-2" required />
+    <input type="number" id="price" placeholder="Ціна" class="form-control mb-2" required />
+    <button type="submit" class="btn btn-primary">Додати</button>
+</form>
+
+<table class="table table-bordered mt-3" id="productsTable">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Назва</th>
+            <th>Опис</th>
+            <th>Ціна</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<p id="result"></p>
+
+@section Scripts {
+    <script>
+        async function loadProducts() {
+            const res = await fetch("/api/products");
+            const products = await res.json();
+
+            const tbody = document.querySelector("#productsTable tbody");
+            tbody.innerHTML = "";
+
+            products.forEach(p => {
+                const row = `
+                <tr>
+                    <td>${p.id}</td>
+                    <td><input value="${p.name}" id="name-${p.id}" /></td>
+                    <td><input value="${p.description}" id="desc-${p.id}" /></td>
+                    <td><input value="${p.price}" type="number" id="price-${p.id}" /></td>
+                    <td>
+                        <button onclick="updateProduct(${p.id})" class="btn btn-sm btn-warning">Зберегти</button>
+                        <button onclick="deleteProduct(${p.id})" class="btn btn-sm btn-danger">Видалити</button>
+                    </td>
+                </tr>`;
+                tbody.innerHTML += row;
+            });
+        }
+
+        document.getElementById("addProductForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const product = {
+                name: document.getElementById("name").value,
+                description: document.getElementById("description").value,
+                price: parseFloat(document.getElementById("price").value)
+            };
+
+            const res = await fetch("/api/admin/add", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(product)
+            });
+
+            if (res.ok) {
+                document.getElementById("name").value = "";
+                document.getElementById("description").value = "";
+                document.getElementById("price").value = "";
+                loadProducts();
+            }
+        });
+
+        async function deleteProduct(id) {
+            await fetch(`/api/admin/${id}`, {
+                method: "DELETE"
+            });
+            loadProducts();
+        }
+
+        async function updateProduct(id) {
+            const product = {
+                name: document.getElementById(`name-${id}`).value,
+                description: document.getElementById(`desc-${id}`).value,
+                price: parseFloat(document.getElementById(`price-${id}`).value)
+            };
+
+            await fetch(`/api/admin/update/${id}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(product)
+            });
+
+            loadProducts();
+        }
+
+        loadProducts();
+    </script>
+}

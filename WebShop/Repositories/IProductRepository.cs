@@ -1,4 +1,5 @@
-﻿using WebShop.Models;
+﻿using Microsoft.EntityFrameworkCore;
+using WebShop.Models;
 namespace WebShop.Repositories
 {
     public interface IProductRepository
@@ -7,6 +8,7 @@ namespace WebShop.Repositories
         Product GetById(int id);
         void Add(Product product);
         void Delete(int id);
-            
+        void Update(Product product);
+
     }
 }

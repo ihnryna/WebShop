@@ -19,5 +19,6 @@ namespace WebShop.Services
         public void Add(Product product) => _repo.Add(product);
 
         public void Delete(int id) => _repo.Delete(id);
+        public void Update(Product product) => _repo.Update(product);
     }
 }
